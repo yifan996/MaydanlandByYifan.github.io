@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maydayland - Home</title>
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+
+<body class="font-chinese bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen overflow-x-hidden">
+    <!-- 鼠标荧光棒 -->
+    <div id="lightstick" class="opacity-0">
+        <div class="lightstick-rod">
+            <div class="lightstick-head animate-lightstick">
+                <div class="lightstick-sparkle" style="top: -5px; left: 50%; animation-delay: 0s;"></div>
+                <div class="lightstick-sparkle" style="top: -8px; left: 30%; animation-delay: 0.2s;"></div>
+                <div class="lightstick-sparkle" style="top: -8px; left: 70%; animation-delay: 0.4s;"></div>
+                <div class="lightstick-sparkle" style="top: -3px; left: 10%; animation-delay: 0.6s;"></div>
+                <div class="lightstick-sparkle" style="top: -3px; left: 90%; animation-delay: 0.8s;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 粒子系统容器 -->
+    <div id="particle-container" class="fixed inset-0 pointer-events-none z-1"></div>
+
+        <!-- 初始画布和翻页效果 -->
+    <div id="initial-canvas" class="fixed inset-0 bg-black flex items-center justify-center text-white">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold mb-4 shufa">Why on earth do you go to the same concert again and again?</h2>
+            <button id="continue-btn" onclick="handleContinue()"class="bg-gradient-to-r from-mayday-blue to-mayday-purple px-6 py-3 rounded-full text-lg font-semibold">Continue</button>
+        </div>
+    </div>
+
+<!-- 用户评论区域 -->
+<div id="comments" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-800 to-purple-900 flex items-center justify-center text-white hidden overflow-auto pt-20">
+    <div class="container mx-auto px-6 text-center py-10">
+        <h2 class="text-5xl font-bold text-white mb-6">Our Stories</h2>
+        <p class="text-xl text-gray-300 mb-10 section-title">Some users have shared their stories about Mayday on Rednote.</p>
+        <div class="comment-cards">
+            <!-- 评论卡片 -->
+            <div class="comment-card bg-black/40 p-6 rounded-xl text-white mb-6 shufa">
+                <p class="text-lg">“<em>Mayday</em> turned me from the last-ranked student at the worst high school in my county into a music teacher. They saved my life.”</p>
+                <p class="text-gray-400 text-sm text-right">- Rednote User 丑丑哥哥哥布林</p>
+            </div>
+            <div class="comment-card bg-black/40 p-6 rounded-xl text-white mb-6 shufa">
+                <p class="text-lg">"They made me realize that idealists can actually live well in this broken real world. Because of them, my soul is finally no longer alone."</p>
+                <p class="text-gray-400 text-sm text-right">- Rednote User 转眼啃口🥕</p>
+            </div>
+            <div class="comment-card bg-black/40 p-6 rounded-xl text-white shufa">
+                <p class="text-blue-400 text-lg">"Thank you for your love—but even more, thank yourself. It was you who walked out of that place. <em>Mayday</em> was only passing by."</p>
+                <p class="text-gray-400 text-sm text-right">- Ashin, Mayday's lead singer</p>
+            </div>
+        </div>
+        <button onclick="hideCanvasAndShowContent()" class="bg-gradient-to-r from-mayday-blue to-mayday-purple px-6 py-3 rounded-full text-lg font-semibold mt-6">
+            Continue
+        </button>
+    </div>
+</div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-mayday-blue to-mayday-purple rounded-full flex items-center justify-center animate-glow">
+                        <i class="fa fa-music text-white text-lg"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white text-shadow">Maydayland</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-white hover:text-mayday-orange transition-colors duration-300">Home</a>
+                    <a href="apple.html" class="text-white hover:text-mayday-red transition-colors duration-300">One Apple</a>
+                    <a href="door.html" class="text-white hover:text-mayday-purple transition-colors duration-300">Anywhere Door</a>
+                    <a href="2012.html" class="text-white hover:text-mayday-orange transition-colors duration-300">2012</a>
+                    <a href="cangjie.html" class="text-white hover:text-mayday-blue transition-colors duration-300">Cangjie</a>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-black/80 backdrop-blur-md" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#" class="block text-white hover:text-mayday-orange transition-colors">Home</a>
+                <a href="apple.html" class="block text-white hover:text-mayday-red transition-colors">An Apple</a>
+                <a href="door.html" class="block text-white hover:text-mayday-purple transition-colors">Anywhere Door</a>
+                <a href="2012.html" class="block text-white hover:text-mayday-orange transition-colors">2012</a>
+                <a href="cangjie.html" class="block text-white hover:text-mayday-blue transition-colors">Cangjie</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden" style="padding-top: 80px;">
+        <!-- 背景图片 -->
+        <div class="absolute inset-0 bg-gradient-to-br from-black/60 via-purple-900/40 to-black/60"></div>
+        <img src="assets/images/主页背景.jpg" alt="五月天" class="absolute inset-0 w-full h-full object-cover parallax-bg">
+        
+        <!-- 内容 -->
+        <div class="relative z-10 text-center text-white px-6 animate-fade-in">
+            <div class="mb-8 animate-float">
+                 <!-- 主页头像图 -->
+                <img src="assets/images/主页头像.jpg" alt="五月天乐队" class="w-64 h-48 mx-auto object-cover rounded-2xl shadow-2xl border-4 border-mayday-blue/50">
+            </div>
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 text-gradient animate-slide-up">
+                Mayday
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 lyric-text animate-slide-up" style="animation-delay: 0.2s;">
+                Welcome to Maydayland
+            </p>
+            <p class="text-lg md:text-xl mb-12 max-w-3xl mx-auto leading-relaxed shufa animate-slide-up" style="animation-delay: 0.4s;">
+                Step into the poetic world of Mayday's music, and uncover the depth and soul in every line.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center animate-scale-in" style="animation-delay: 0.6s;">
+                <a href="#timeline" class="bg-gradient-to-r from-mayday-blue to-mayday-purple px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 lightstick-glow">
+                    <i class="fa fa-history mr-2"></i>Time Machine
+                </a>
+                <a href="#songs" class="border-2 border-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-black transition-all duration-300">
+                    <i class="fa fa-music mr-2"></i>Record Store
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 五月天时光轴 -->
+    <section id="timeline" class="timeline-section bg-gradient-to-br from-slate-800 to-purple-900 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-white mb-4">Time Machine</h2>
+                <p class="text-xl text-gray-300">From 1997 to 2025: Witness the Journey of Mayday</p>
+            </div>
+            
+            <!-- 时光轴主线 -->
+            <div class="timeline-line"></div>
+            
+            <!-- 时光轴事件 -->
+            <div class="space-y-20 relative">
+                <!-- 1997年 -->
+                <div class="timeline-item flex items-center" data-year="1997">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8 text-right">
+                        <h3 class="text-3xl font-bold text-mayday-blue mb-2">March 29th, 1997</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Mayday was officially formed.</h4>
+                        <p class="text-gray-300">
+                            Originally known as "So Band", the rock band Mayday was officially formed by Ashin, Monster, Masa, and Stone.
+                        </p>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-mayday-blue/30">
+                            <i class="fa fa-users text-mayday-blue text-3xl mb-4"></i>
+                            <p class="text-white">
+                                From their start as a student band at the Affiliated High School of National Taiwan Normal University, Mayday kicked off their journey toward a musical dream.
+                            </p>
+                            <img src="assets/images/成立.jpg" alt="Officially Formed" class="mt-6 w-full rounded-xl shadow-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1999年 -->
+                <div class="timeline-item flex items-center" data-year="1999">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-mayday-orange/30">
+                            <i class="fa fa-compact-disc text-mayday-orange text-3xl mb-4"></i>
+                            <p class="text-white">
+                                Their debut album "First Creation" was released, with the track "Zhiming and Chungiao" becoming a classic.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8 text-left">
+                        <h3 class="text-3xl font-bold text-mayday-orange mb-2">July 7th, 1999</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Release the first album</h4>
+                        <p class="text-gray-300">
+                            Released "First Creation", officially stepping into the Chinese music scene and sparking a wave of band culture.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2000年 -->
+                <div class="timeline-item flex items-center" data-year="2000">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8 text-right">
+                        <h3 class="text-3xl font-bold text-mayday-purple mb-2">July 7th, 2000</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Winning the Golden Melody Award for Best Band</h4>
+                        <p class="text-gray-300">
+                            Released their second album "Love of Eternity" and won the "Best Band Award" at the Golden Melody Awards for the first time.
+                        </p>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-mayday-purple/30">
+                            <i class="fa fa-trophy text-mayday-purple text-3xl mb-4"></i>
+                            <p class="text-white">
+                                The album Love of Eternity solidified Mayday's standing in the Chinese music scene.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2007年 -->
+                <div class="timeline-item flex items-center" data-year="2007">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-mayday-green/30">
+                            <i class="fa fa-shopping-bag text-mayday-green text-3xl mb-4"></i>
+                            <p class="text-white">
+                                STAYREAL bridges the gap between music and trend-setting culture, growing into a brand favored by the youth generation.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8 text-left">
+                        <h3 class="text-3xl font-bold text-mayday-green mb-2">July 7th, 2007</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Established the brand STAYREAL</h4>
+                        <p class="text-gray-300">
+                            Ashin co-founded the lifestyle brand STAYREAL with Buliang, embodying the spirit of "Stay Real, Keep Dreaming".
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2011年 -->
+                <div class="timeline-item flex items-center" data-year="2011">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8 text-right">
+                        <h3 class="text-3xl font-bold text-mayday-red mb-2">December 16th, 2011</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Released the album <em>Second Life</em></h4>
+                        <p class="text-gray-300">
+                            Released their eighth album <em>Second Life</em>, which was certified Ten-Time Platinum and earned them another Golden Melody Award.
+                        </p>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-mayday-red/30">
+                            <i class="fa fa-globe text-mayday-red text-3xl mb-4"></i>
+                            <p class="text-white">
+                                This album centered around an apocalyptic theme, prompts deep reflection on the meaning of life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2016年 -->
+                <div class="timeline-item flex items-center" data-year="2016">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-yellow-400/30">
+                            <i class="fa fa-book text-yellow-400 text-3xl mb-4"></i>
+                            <p class="text-white">
+                                The album <em>History of Tomorrow</em> chronicles Mayday's journey spanning nearly two decades.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8 text-left">
+                        <h3 class="text-3xl font-bold text-yellow-400 mb-2">July 21st, 2016</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Released the album <em>History of Tomorrow</em></h4>
+                        <p class="text-gray-300">
+                            It wons the Golden Melody Award for Best Mandarin Album and became a landmark work of Mayday.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2024年 -->
+                <div class="timeline-item flex items-center" data-year="2024">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8 text-right">
+                        <h3 class="text-3xl font-bold text-orange-400 mb-2">May 2024</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Launch of IP <em>Carrot</em></h4>
+                        <p class="text-gray-300">
+                            The carrot swiftly grew into a phenomenon-level cultural icon.
+                        </p>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-orange-400/30">
+                            <i class="fa fa-heart text-orange-400 text-3xl mb-4"></i>
+                            <p class="text-white">
+                                The carrot has become part of fan culture and has engaged in crossover collaborations with brands like Oriental Pearl Tower and Starbucks.
+                            <img src="assets/images/东方明卜.jpg" alt="Carrot" class="mt-6 w-full rounded-xl shadow-lg">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2025年 -->
+                <div class="timeline-item flex items-center" data-year="2025">
+                    <div class="timeline-dot"></div>
+                    <div class="w-5/12 pr-8">
+                        <div class="bg-black/40 rounded-xl p-6 border border-blue-400/30">
+                            <i class="fa fa-star text-blue-400 text-3xl mb-4"></i>
+                            <p class="text-white">
+                                Mayday continues to achieve remarkable success, forging new milestones both musically and commercially.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-2/12"></div>
+                    <div class="w-5/12 pl-8 text-left">
+                        <h3 class="text-3xl font-bold text-blue-400 mb-2">2025</h3>
+                        <h4 class="text-xl font-semibold text-white mb-3">Continuing Innovation</h4>
+                        <p class="text-gray-300">
+                            The Mayday 25th Anniversary Tour is currently ongoing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- 歌曲列表 - 抢票互动 -->
+<section id="songs" class="py-20 bg-gradient-to-br from-slate-800 to-purple-900 relative z-20">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold text-white mb-4">Classic Songs</h2>
+            <p class="text-xl text-gray-300">Every track tells a story, every line carries a feeling.</p>
+        </div>
+        
+        <!-- 抢票容器 -->
+        <div class="ticket-container">
+            <!-- 抢票界面 -->
+            <div class="抢票界面" id="抢票界面">
+                <div class="text-center text-white">
+                    <h3 class="text-4xl font-bold mb-8">Mayday Concert Tickets</h3>
+                    <p class="text-xl mb-8">Limited concert tickets — Click to grab yours and dive into the song collection.</p>
+                    <button class="抢票按钮" id="抢票按钮">
+                        <i class="fa fa-ticket mr-2"></i>Grab Tickets Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- 演唱会门票 -->
+            <div class="concert-ticket ticket-shadow mx-auto" id="演唱会门票">
+                <!-- 票根 -->
+                <div class="ticket-stub stub-shadow">
+                    <div class="perforation"></div>
+                </div>
+                
+                <!-- 票头 -->
+                <div class="ticket-header">
+                    <h3 class="text-2xl font-bold">Mayday 25th Anniversary Tour</h3>
+                    <p class="text-sm opacity-90">MAYDAY 25TH ANNIVERSARY TOUR</p>
+                </div>
+                
+                <!-- 票内容 -->
+                <div class="ticket-content">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-sm opacity-75">Date</p>
+                                    <p class="text-lg font-semibold">December 24th, 2025</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm opacity-75">Location</p>
+                                    <p class="text-lg font-semibold">Taipei Arena</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm opacity-75">Seats</p>
+                                    <p class="text-lg font-semibold">VIP Section, Row A, Seat 8</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm opacity-75">Price</p>
+                                    <p class="text-lg font-semibold text-mayday-orange">NT$ 3,800</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="qr-code mb-4">
+                                <i class="fa fa-qrcode text-4xl"></i>
+                            </div>
+                            <p class="text-xs text-center opacity-75">Verification Code</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- 开始点歌文字 -->
+<div class="text-center mb-8" id="开始点歌文字">
+    <h3 class="text-3xl font-bold text-white animate-fade-in">Take Song Requests</h3>
+</div>
+        
+        <!-- 歌曲列表 -->
+        <div class="songs-grid hidden" id="歌曲列表">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 一颗苹果 -->
+                <div class="song-card bg-gradient-to-br from-red-900/30 to-green-900/30 rounded-2xl p-6 text-white hover-lift cursor-pointer" onclick="window.location.href='apple.html'">
+                    <div class="mb-4 text-center">
+                        <img src="assets/images/苹果头像.jpg" alt="一颗苹果" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-mayday-red/50">
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3 text-mayday-red">One Apple</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Acknowledging life’s limits<br>
+                        while still choosing to live for those worthy moments
+                    </p>
+                    <div class="mt-6 text-center">
+                        <span class="bg-mayday-red/20 text-mayday-red px-3 py-1 rounded-full text-xs">Reflections on Life</span>
+                    </div>
+                </div>
+
+                <!-- 任意门 -->
+                <div class="song-card bg-gradient-to-br from-blue-900/30 to-green-900/30 rounded-2xl p-6 text-white hover-lift cursor-pointer" onclick="window.location.href='door.html'">
+                    <div class="mb-4 text-center">
+                        <img src="assets/images/任意门头像.jpg" alt="任意门" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-blue-400/50">
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3 text-blue-400">Anywhere Door</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Outside the Anywhere Door we fly as we please<br>
+                        This is the taste of being free
+                    </p>
+                    <div class="mt-6 text-center">
+                        <span class="bg-blue-400/20 text-blue-400 px-3 py-1 rounded-full text-xs">Memories of Youth</span>
+                    </div>
+                </div>
+
+                <!-- 2012 -->
+                <div class="song-card bg-gradient-to-br from-gray-900/30 to-red-900/30 rounded-2xl p-6 text-white hover-lift cursor-pointer" onclick="window.location.href='2012.html'">
+                    <div class="mb-4 text-center">
+                        <img src="assets/images/2012头像.jpg" alt="2012" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-gray-400/50">
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3 text-gray-400">2012</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Earth still gasps, yet man forges its doom
+                    </p>
+                    <div class="mt-6 text-center">
+                        <span class="bg-gray-400/20 text-gray-400 px-3 py-1 rounded-full text-xs">Reflection on the End Times</span>
+                    </div>
+                </div>
+
+                <!-- 仓颉 -->
+                <div class="song-card bg-gradient-to-br from-yellow-900/30 to-blue-900/30 rounded-2xl p-6 text-white hover-lift cursor-pointer" onclick="window.location.href='cangjie.html'">
+                    <div class="mb-4 text-center">
+                        <img src="assets/images/仓颉头像.jpg" alt="仓颉" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-yellow-400/50">
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3 text-yellow-400">Cangjie</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Dream to be Cangjie who shaped the word<br>
+                        To write lines that would restart the universe unheard
+                    </p>
+                    <div class="mt-6 text-center">
+                        <span class="bg-yellow-400/20 text-yellow-400 px-3 py-1 rounded-full text-xs">Emotional Thinking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- 关于五月天 -->
+    <section id="about" class="py-20 bg-gradient-to-br from-black to-slate-900 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">About Mayday</h2>
+                    <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                        <p>
+                            Mayday, a rock band from Taiwan, China, was formed on March 29, 1997. The band consists of five members: leader and guitarist Wen Shang-Yi (Monster), vocalist Chen Hsin-Hung (Ashin), guitarist Shih Chin-Hang (Stone), bassist Tsai Sheng-Yen (Masa), and drummer Liu Yen-Ming (Guan You).
+                        </p>
+                        <p>
+                           Mayday's music centers on themes of youth, dreams, friendship, and love. Their lyrics, often poetic and philosophical, have won the hearts of countless listeners. As the band’s principal songwriter, Ashin crafts words that not only carry literary depth but also preserve the collective memories of a generation's youth.
+                        </p>
+                        <p>
+                            This website is dedicated to exploring the meaning behind Mayday's classic lyrics, delving into the world of imagery woven by Ashin, and experiencing the profound emotions and cultural depth carried within every line.
+                        </p>
+                    </div>
+                    <div class="mt-8 flex space-x-4">
+                        <div class="bg-mayday-blue/20 px-4 py-2 rounded-lg">
+                            <span class="text-mayday-blue font-semibold">Year of Foundation</span>
+                            <p class="text-white">1997</p>
+                        </div>
+                        <div class="bg-mayday-purple/20 px-4 py-2 rounded-lg">
+                            <span class="text-mayday-purple font-semibold">Number of members</span>
+                            <p class="text-white">5</p>
+                        </div>
+                        <div class="bg-mayday-orange/20 px-4 py-2 rounded-lg">
+                            <span class="text-mayday-orange font-semibold">Representative Works</span>
+                            <p class="text-white">Countless classics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="assets/images/五月天合影.jpg" alt="五月天" class="w-full h-96 object-cover rounded-2xl shadow-2xl border-4 border-mayday-blue/30">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Mayday</h3>
+                        <p class="text-gray-300">Transmitting Youth and Dreams through Music</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- 页脚 -->
+    <footer class="bg-black py-12 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center text-white">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-r from-mayday-blue to-mayday-purple rounded-full flex items-center justify-center">
+                        <i class="fa fa-music text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Maydayland</h3>
+                </div>
+                <p class="text-gray-400 mb-6">Exploring the poetic world within the music of Mayday</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-400 hover:text-mayday-blue transition-colors">
+                        <i class="fa fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-mayday-purple transition-colors">
+                        <i class="fa fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-mayday-orange transition-colors">
+                        <i class="fa fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-mayday-red transition-colors">
+                        <i class="fa fa-youtube text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    Last Updated: Dec 2025. Created by Yifan Zhao.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script src="scripts/index.js"></script>
+
+</body>

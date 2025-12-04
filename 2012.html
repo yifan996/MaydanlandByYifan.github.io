@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2012</title>
+    <link rel="stylesheet" href="styles/2012.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+</head>
+<body class="font-chinese bg-gradient-to-br from-apocalypse-darker via-apocalypse-dark to-apocalypse-ash min-h-screen overflow-x-hidden" style="padding-top: 80px;">
+    <!-- 粒子系统容器 -->
+    <div id="particle-container" class="fixed inset-0 pointer-events-none z-1"></div>
+    
+    <!-- 警告闪烁效果 -->
+    <div id="warning-overlay" class="fixed inset-0 pointer-events-none z-0 opacity-20"></div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full z-50 bg-apocalypse-dark/90 backdrop-blur-md transition-all duration-300 border-b border-apocalypse-ash/30">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-apocalypse-warning to-apocalypse-blood rounded-full flex items-center justify-center apocalypse-glow">
+                        <i class="fa fa-exclamation-triangle text-white"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-white">2012</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-white hover:text-apocalypse-warning transition-colors">Home</a>
+                    <a href="apple.html" class="text-white hover:text-apocalypse-warning transition-colors">One Apple</a>
+                    <a href="door.html" class="text-white hover:text-apocalypse-warning transition-colors">Anywhere Door</a>
+                    <a href="#" class="text-apocalypse-warning font-semibold">2012</a>
+                    <a href="cangjie.html" class="text-white hover:text-apocalypse-warning transition-colors">Cangjie</a>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-apocalypse-dark/95 backdrop-blur-md border-t border-apocalypse-ash/30" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html" class="block text-white hover:text-apocalypse-warning transition-colors">Home</a>
+                <a href="apple.html" class="block text-white hover:text-apocalypse-warning transition-colors">One Apple</a>
+                <a href="door.html" class="block text-white hover:text-apocalypse-warning transition-colors">Anywhere Door</a>
+                <a href="#" class="block text-apocalypse-warning font-semibold">2012</a>
+                <a href="cangjie.html" class="block text-white hover:text-apocalypse-warning transition-colors">Cangjie</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部区域 -->
+    <header class="relative h-96 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-apocalypse-darker/90 via-apocalypse-blood/20 to-apocalypse-ash/40"></div>
+        
+        <div class="relative z-10 text-center text-white px-6">
+            <div class="mb-6 earth-shake" id="earthquake-element">
+                <img src="assets/images/2012头像.jpg" alt="2012" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-apocalypse-warning/50 shadow-2xl apocalypse-glow">
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 text-shadow">2012</h1>
+            <p class="text-xl md:text-2xl text-gray-300">Second Life Album</p>
+            <div class="mt-6 flex justify-center space-x-6 text-sm">
+                <span class="bg-apocalypse-blood/20 px-4 py-2 rounded-full border border-apocalypse-blood/30">
+                    <i class="fa fa-warning mr-2"></i>"A song-style epic of human confession"
+                </span>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 歌曲介绍 -->
+    <section class="py-16 bg-apocalypse-dark/50 relative z-20 border-t border-apocalypse-ash/30">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-apocalypse-darker/80 to-apocalypse-ash/20 rounded-2xl p-8 border border-apocalypse-ash/30 backdrop-blur-sm">
+                <h2 class="text-3xl font-bold text-white mb-6 text-center">Song Introduction</h2>
+                <div class="text-gray-300 leading-relaxed space-y-4 text-lg">
+                    <p>
+                        <em>2012</em> is a classic track from Mayday's album <em>Second Life</em>. Using the legend of the 2012 Mayan prophecy as its backdrop, the song explores humanity's destruction of nature and reflects on the meaning of life.
+                    </p>
+                    <p>
+                        The lyrics poignantly reveal that the true apocalypse stems not from external catastrophe, but rather from humanity's own environmental destruction and indifference to life.
+                    </p>
+                    <p class="text-apocalypse-warning font-semibold">
+                        Beyond reflecting on humanity's actions, the lyrics also express a cherishing of life and a clinging to hope, calling on people to rethink their way of living before the curtain falls.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 歌词区域 -->
+    <section class="py-16 bg-gradient-to-br from-apocalypse-dark/30 to-apocalypse-ash/20 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center mb-12">Lyric Interpretation</h2>
+                
+                <div class="bg-apocalypse-darker/90 backdrop-blur-sm rounded-2xl p-8 border border-apocalypse-ash/30">
+                    <div class="space-y-6 text-white">
+                        <!-- 第一段 -->
+                        <div class="lyric-line group relative">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Reach for a star only to build towers high</p>
+                            <div class="tooltip z-10 absolute">
+                                <div class="text-center">
+                                    <i class="fa fa-clock-o text-apocalypse-warning text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apocalypse-warning mb-2">Skyscrapers</h4>
+                                    <p class="text-sm text-gray-300">Symbolizing the construction boom of the Burj Khalifa, which eventually went bankrupt due to the financial crisis.</p>
+                                    <img src="assets/images/摩天大楼.jpg" alt="Skyscrapers" class="w-full h-40 object-cover rounded-lg mb-3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group relative">
+                            <p class="text-xl md:text-2xl leading-relaxed z-50 mb-6">Love a kind of freedom that burns all oil dry</p>
+                            <div class="tooltip z-10 absolute">
+                                <div class="text-center">
+                                    <i class="fa fa-clock-o text-apocalypse-warning text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apocalypse-warning mb-2">Middle East Oil Crisis</h4>
+                                    <p class="text-sm text-gray-300">This subtly refers to waves of democratic movements across oil-rich Middle Eastern nations—struggles often shadowed by oil‑fueled dependence and conflict.</p>
+                                    <img src="assets/images/石油危机.jpg" alt="Oil Crisis" class="w-full h-40 object-cover rounded-lg mb-3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group relative">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Chase after riches yet squander all you own</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <p class="text-sm text-gray-300">Criticism of people's greed</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group relative">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Insects clinging to the earth's crust barely grown</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    
+                                    <p class="text-sm text-gray-300">Metaphor for humans</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group relative">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Defoliants fabricate autumn's fall</p>
+                            <div class="tooltip z-50 absolute">
+                                <div class="text-center">
+                                    <i class="fa fa-clock-o text-apocalypse-warning text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apocalypse-warning mb-2">Agent Orange in the Vietnam War</h4>
+                                    <p class="text-sm text-gray-300">Refers to the defoliants used during the Vietnam War, which led to severe forest contamination and widespread birth defects, among other lasting tragedies.</p>
+                                    <img src="assets/images/落叶剂.jpg" alt="Agent Orange" class="w-full h-40 object-cover rounded-lg mb-3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group relative z-10">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Radioactive dust veils winter's dawn</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-clock-o text-apocalypse-warning text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apocalypse-warning mb-2">Fukushima Nuclear Leak</h4>
+                                    <p class="text-sm text-gray-300">Symbolizing the nuclear plant leak in Fukushima, Japan, whose radioactive dust has seriously contaminated the environment and human health, etching its devastation into the song's apocalyptic imagery with long-term consequences.</p>
+                                    <img src="assets/images/福岛.jpg" alt="Fukushima Nuclear Leak" class="w-full h-40 object-cover rounded-lg mb-3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 经典歌词 -->
+                        <div class="lyric-line group relative bg-gradient-to-r from-apocalypse-warning/30 to-apocalypse-blood/30 p-6 rounded-xl border border-apocalypse-warning/50">
+                            <p class="text-2xl md:text-3xl font-bold text-apocalypse-warning text-center leading-relaxed">Earth still gasps yet man forges its doom</p>
+                            <p class="text-2xl md:text-3xl font-bold text-apocalypse-blood text-center leading-relaxed mt-2">No need for God to reclaim what’s undone soon</p>
+                            <div class="tooltip w-400">
+                                <img src="assets/images/末日景象.jpg" alt="末日景象" class="w-full h-40 object-cover rounded-lg mb-3">
+                                <h4 class="font-bold text-apocalypse-warning mb-2">Theme Line</h4>
+                                <p class="text-sm text-gray-300">
+                                    This line stands as the song's most profound revelation: the true apocalypse does not come from God's punishment—it is a doom fashioned by human hands through greed, cruelty, selfishness, and hypocrisy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 第二段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Today hold it close who knows real or dream</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Tomorrow after answers or freedom</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    
+                                    <p class="text-sm text-gray-300">Return to the present</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 希望段 -->
+                        <div class="lyric-line group relative bg-gradient-to-r from-green-500/20 to-blue-500/20 p-6 rounded-xl border border-green-500/30">
+                            <p class="text-2xl md:text-3xl font-bold text-green-400 text-center leading-relaxed">If you woke in an untouched parallel world</p>
+                            <p class="text-2xl md:text-3xl font-bold text-blue-400 text-center leading-relaxed mt-2">How would you live what would you choose</p>
+                            <div class="tooltip w-400">
+                                <div class="text-center">
+                                    <i class="fa fa-lightbulb-o text-yellow-400 text-5xl mb-3"></i>
+                                    <h4 class="font-bold text-yellow-400 mb-2">Hope and Reflection</h4>
+                                    <p class="text-sm text-gray-300">
+                                        This lyric voices a longing for another possible world, and equally, a reflection on our reality—if we were given another chance, how ought we live?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结尾段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed">Kindly speak to yourself now</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-apocalypse-warning text-4xl mb-3"></i>
+                                  
+                                    <p class="text-sm text-gray-300">Call for Self-reflection</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed">Honestly speak to yourself now</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-apocalypse-blood text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apocalypse-blood mb-2">Commitment to the Truth</h4>
+                                    <p class="text-sm text-gray-300">Emphasize that one should face oneself honestly, avoid escaping from reality and refrain from deceiving oneself.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed">Quickly speak to yourself now</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullhorn text-apocalypse-warning text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apocalypse-warning mb-2">Immediate Action</h4>
+                                    <p class="text-sm text-gray-300">The expression of urgency urges people to take immediate action and change their behaviors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 深度解读 -->
+    <section class="py-16 bg-apocalypse-dark/70 relative z-20 border-t border-apocalypse-ash/30">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center mb-12">Deeply Construe</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-apocalypse-warning/20 to-apocalypse-blood/20 rounded-2xl p-8 border border-apocalypse-warning/30">
+                        <h3 class="text-2xl font-bold text-apocalypse-warning mb-6 flex items-center">
+                            <i class="fa fa-globe mr-3"></i>Environmental Awareness
+                        </h3>
+                        <div class="space-y-4 text-gray-300">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apocalypse-warning rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-apocalypse-warning">Environmental destruction: </strong>Criticizing the excessive exploitation and damage to the natural environment by humans</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apocalypse-blood rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-apocalypse-blood">Apocalyptic warning: </strong>Using the apocalyptic legend as a metaphor, it warns of the consequences of human actions.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-green-400 rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-green-400">Hope appeal: </strong>Call on people to protect the environment and cherish life.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-apocalypse-ash/20 to-blue-500/20 rounded-2xl p-8 border border-apocalypse-ash/30">
+                        <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center">
+                            <i class="fa fa-bullseye mr-3"></i>Philosophical Reflection
+                        </h3>
+                        <div class="space-y-4 text-gray-300">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-yellow-400 rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-yellow-400">Existential meaning: </strong>Reflect on the meaning and value of human existence</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-blue-400">Choice and Responsibility: </strong>Everyone should be responsible for their own choices</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-purple-400 rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-purple-400">Change and Hope:</strong>Believe that humans have the ability to change the current situation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-2xl p-8 border border-green-500/30">
+                    <h3 class="text-2xl font-bold text-green-400 mb-6 flex items-center">
+                        <i class="fa fa-quote-left mr-3"></i>Social Meaning
+                    </h3>
+                    <div class="text-gray-300 leading-relaxed space-y-4">
+                        <p>
+                            <em>2012</em>2012 stands as a song with a strong sense of social responsibility—it is not merely an interpretation of doomsday legends, but a profound critique of modern humanity’s model of development. Against the backdrop of widespread global doomsday theories in 2011, Mayday refused to blindly fuel such panic. Instead, they chose to guide public reflection with rationality and a sense of duty.
+                        </p>
+                        </p>
+                        <p>
+                            <em>2012</em> uses doomsday prophecy as a scalpel, laying bare the truth of humanity’s self-destruction: when material desire (“reaching for stars to build towers”), resource plunder (“burning all oil dry”), and consumerism (“chasing wealth yet squandering everything”) reduce humans to “insects clinging to the earth’s crust,” while chemical warfare and nuclear pollution accelerate the end, turning apocalypse into a “self-authored sacrifice.”
+
+The lyrics tear apart the modern illusion of “waiting for the future,” exposing the existential void of being trapped in eternity once “postponement” and “escape” fail. Through linguistic decay—“pleasure” (愉) replaced by “theft” (偷), “not yet” (未) collapsing into “the end” (末)—the song metaphorizes the collapse of civilization’s value system. It wraps civilization’s funeral in imagery as dazzling as “summer fireworks,” revealing the dialectic of destruction and rebirth through paradoxical beauty: “flowers blooming into clouds, warheads falling onto streets.”
+
+In the end, as civilization crumbles into cosmic dust, the song poses redemption within the “parallel universe” hypothesis: only through absolute self-examination—the act of “honestly speaking to oneself”—can humanity pierce the illusion and reclaim dignity from the ruins.
+                        <p class="text-green-400 font-semibold text-center text-lg">
+                            At its core, this rock epic is a diagnosis of civilization, forged through the fire of apocalypse—proclaiming that clear-eyed self-reflection alone becomes the undying stardust we leave to the dark cosmos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-apocalypse-darker py-12 relative z-20 border-t border-apocalypse-ash/30">
+        <div class="container mx-auto px-6">
+            <div class="text-center text-white">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-r from-apocalypse-warning to-apocalypse-blood rounded-full flex items-center justify-center">
+                        <i class="fa fa-globe text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">2012</h3>
+                </div>
+                <p class="text-gray-400 mb-6">Earth still gasps, yet man forges its doom</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="index.html" class="text-gray-400 hover:text-apocalypse-warning transition-colors">
+                        <i class="fa fa-home text-xl"></i>
+                    </a>
+                    <a href="door.html" class="text-gray-400 hover:text-apocalypse-warning transition-colors">
+                        <i class="fa fa-door-open text-xl"></i>
+                    </a>
+                    <a href="#" class="text-apocalypse-warning">
+                        <i class="fa fa-globe text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    Last Updated: Dec 2025. Created by Yifan Zhao | 2012
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 末日倒计时 -->
+    <div id="countdown" class="fixed top-20 right-6 bg-apocalypse-dark/90 text-apocalypse-warning px-4 py-3 rounded-lg border border-apocalypse-warning/50 z-40 animate-flash">
+        <div class="text-center">
+            <div class="text-xl font-bold" id="countdown-timer">2000</div>
+        </div>
+    </div>
+    <script src="scripts/2012.js"></script>
+
+</body>
+</html>

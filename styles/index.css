@@ -1,0 +1,519 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Serif+SC:wght@200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Serif+SC:wght@200..900&display=swap');
+@layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+
+            .text-gradient {
+                background: linear-gradient(135deg, #4A90E2, #BD10E0);
+                font-family: 'KaiTi', 'STKaiti', serif;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .glass-effect {
+                backdrop-filter: blur(10px);
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .lightstick-glow {
+                filter: drop-shadow(0 0 10px #4A90E2) drop-shadow(0 0 20px #4A90E2) drop-shadow(0 0 30px #4A90E2);
+            }
+            .particle {
+                pointer-events: none;
+                position: absolute;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(74, 144, 226, 0.8) 0%, rgba(74, 144, 226, 0.2) 70%, transparent 100%);
+            }
+            .timeline-item {
+                opacity: 0;
+                transform: translateY(50px);
+                transition: all 0.8s ease-out;
+            }
+            .timeline-item.appear {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .timeline-line {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: linear-gradient(to bottom, #4A90E2, #BD10E0);
+                transform: translateX(-50%);
+            }
+            .timeline-dot {
+                position: absolute;
+                left: 50%;
+                width: 20px;
+                height: 20px;
+                background: linear-gradient(135deg, #4A90E2, #BD10E0);
+                border-radius: 50%;
+                transform: translateX(-50%);
+                box-shadow: 0 0 20px rgba(74, 144, 226, 0.6);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(74, 144, 226, 0.5); }
+            to { box-shadow: 0 0 30px rgba(74, 144, 226, 0.8), 0 0 40px rgba(74, 144, 226, 0.3); }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { 
+                opacity: 0; 
+                transform: scale(0.8); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+        
+        @keyframes lightstick {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg); 
+                filter: drop-shadow(0 0 10px #4A90E2) drop-shadow(0 0 20px #4A90E2) drop-shadow(0 0 30px #4A90E2);
+            }
+            50% { 
+                transform: scale(1.1) rotate(5deg); 
+                filter: drop-shadow(0 0 15px #4A90E2) drop-shadow(0 0 25px #4A90E2) drop-shadow(0 0 40px #4A90E2);
+            }
+        }
+        
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+            }
+            90% { 
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-200px) rotate(180deg); 
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes timelineAppear {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .song-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .song-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .song-card:hover::before {
+            left: 100%;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        #lightstick {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform-origin: bottom center;
+            transition: all 0.1s ease-out;
+        }
+        
+        .lightstick-rod {
+            width: 4px;
+            height: 80px;
+            background: linear-gradient(to top, #333, #555, #333);
+            border-radius: 2px;
+            position: relative;
+        }
+        
+        .lightstick-head {
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(45deg, #4A90E2, #6BB6FF, #4A90E2);
+            border-radius: 10px 10px 15px 15px;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px #4A90E2, 0 0 40px #4A90E2, 0 0 60px #4A90E2;
+        }
+        
+        .lightstick-sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Timeline styles */
+        .timeline-section {
+            position: relative;
+            padding: 100px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+
+/* 抢票互动相关样式 */
+.ticket-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.concert-ticket {
+    position: relative;
+    width: 80%;
+    max-width: 600px;
+    height: 400px;
+    background: linear-gradient(135deg, #2C3E50, #34495E);
+    border-radius: 20px;
+    color: white;
+    overflow: hidden;
+    transform: translateX(-100%);
+    opacity: 0;
+    z-index: 5;
+}
+
+.ticket-header {
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #F39C12;
+}
+
+.ticket-content {
+    padding: 30px;
+    position: relative;
+}
+
+.ticket-stub {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    background: linear-gradient(90deg, #34495E, #2C3E50);
+    border-left: 3px dashed #7F8C8D;
+}
+
+.perforation {
+    position: absolute;
+    left: -15px;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 5px,
+        rgba(255,255,255,0.1) 5px,
+        rgba(255,255,255,0.1) 10px
+    );
+}
+
+.qr-code {
+    width: 100px;
+    height: 100px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 12px;
+    text-align: center;
+}
+
+.抢票界面 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.95), rgba(189, 16, 224, 0.95));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.5s ease;
+}
+
+.抢票界面.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.抢票按钮 {
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+    z-index: 15;
+}
+
+.抢票按钮:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(231, 76, 60, 0.6);
+}
+
+.抢票按钮:active {
+    transform: translateY(-2px);
+}
+
+.ticket-shadow {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.1);
+}
+
+.stub-shadow {
+    box-shadow: inset -10px 0 20px rgba(0,0,0,0.2);
+}
+
+.songs-grid {
+    position: relative;
+    z-index: 3;
+    animation: fadeIn 1s ease-out;
+}
+
+/* 开始点歌文字样式 */
+#开始点歌文字 {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+#开始点歌文字.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 动画 */
+@keyframes ticketSlide {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    20% {
+        transform: translateX(-80%);
+        opacity: 1;
+    }
+    80% {
+        transform: translateX(20%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@font-face {
+    font-family: 'Noto Serif SC';
+    src: url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+}
+@font-face {
+    font-family: 'Ma Shan Zheng';
+    src: url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+}
+@font-face {
+    font-family: 'ZCOOL XiaoWei';
+    src: url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap');
+}
+
+/* 正文宋体类 */
+.font-song {
+    font-family: 'SimSun', '宋体', 'STSong', '华文宋体', serif;
+}
+
+/* 华文楷体 */
+.font-kai {
+    font-family: 'KaiTi', '楷体', 'STKaiti', '华文楷体', serif;
+}
+
+/* 艺术书法字体 */
+.font-creative {
+    font-family: 'Ma Shan Zheng', 'cursive';
+}
+
+/* 优雅标题字体 */
+.font-elegant {
+    font-family: 'ZCOOL XiaoWei', serif;
+}
+
+/* 现代无衬线字体 */
+.font-modern {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 衬线正文字体 */
+.font-serif {
+    font-family: 'Noto Serif SC', serif;
+}
+
+
+/* 楷体 */
+.section-title {
+    font-family: 'KaiTi', '楷体', serif;
+}
+
+
+/* 文艺诗句字体 */
+.lyric-text {
+    font-family: 'ZCOOL XiaoWei', serif;
+}
+
+/* 书法字体 */
+.shufa {
+    font-family: 'Zhi Mang Xing', cursive;
+}
+
+@layer utilities {
+    .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    .text-gradient { background: linear-gradient(135deg, #4A90E2, #BD10E0); font-family: 'KaiTi', 'STKaiti', serif; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+    /* 初始画布样式 */
+    #initial-canvas {
+        position: fixed;
+        z-index: 9999;
+        width: 100%;
+        height: 100%;
+        background: black;
+    }
+
+    /* 翻页动画 */
+    @keyframes flipPage {
+        0% { opacity: 0; transform: rotateX(90deg); }
+        100% { opacity: 1; transform: rotateX(0); }
+    }
+    #initial-canvas h2 {
+        animation: flipPage 1s ease-in-out;
+    }
+
+    /* 按钮样式 */
+    button {
+        background: linear-gradient(135deg, #4A90E2, #BD10E0);
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        font-size: 1.2rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    
+/* 按钮悬停效果 */
+    button:hover {
+        transform: scale(1.05);
+    }
+    .hidden {
+    display: none !important;
+}
+
+    /* 评论卡片样式 */
+    .comment-card {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .comment-cards { margin-top: 20px; }
+}

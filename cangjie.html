@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cangjie</title>
+<link rel="stylesheet" href="styles/cangjie.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+</head>
+<body class="font-chinese bg-gradient-to-br from-cangjie-black via-cangjie-brown/20 to-cangjie-black min-h-screen overflow-x-hidden">
+
+<div class="fixed inset-0 z-0">
+<img src="https://aka.doubaocdn.com/s/FLa71vWWhS?alice_filename=9304f010e77b7ac6a8d9493128cc2fbe.jpg" alt="仓颉演唱会背景" class="w-full h-full object-cover opacity-40">
+<div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/80"></div>
+</div>
+
+<!-- 粒子系统容器 -->
+<div id="particle-container" class="fixed inset-0 pointer-events-none z-1"></div>
+
+<!-- 书法背景容器 -->
+<div id="calligraphy-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+<!-- 导航栏 -->
+<nav class="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-md transition-all duration-300">
+<div class="container mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-gradient-to-br from-cangjie-yellow to-cangjie-gold rounded-full flex items-center justify-center ancient-glow">
+<i class="fa fa-pencil text-cangjie-black font-bold"></i>
+</div>
+<h1 class="text-xl font-bold text-white">Cangjie</h1>
+</div>
+<div class="hidden md:flex space-x-6">
+<a href="index.html" class="text-white hover:text-cangjie-yellow transition-colors duration-300">Home</a>
+<a href="apple.html" class="text-white hover:text-cangjie-yellow transition-colors duration-300">One Apple</a>
+<a href="door.html" class="text-white hover:text-cangjie-yellow transition-colors duration-300">Anywhere Door</a>
+<a href="2012.html" class="text-white hover:text-cangjie-yellow transition-colors duration-300">2012</a>
+<a href="#" class="text-cangjie-yellow font-semibold">Cangjie</a>
+</div>
+<button class="md:hidden text-white" id="mobile-menu-btn">
+<i class="fa fa-bars text-xl"></i>
+</button>
+</div>
+</div>
+<!-- 移动端菜单 -->
+<div class="md:hidden hidden bg-black/90 backdrop-blur-md" id="mobile-menu">
+<div class="px-6 py-4 space-y-4">
+<a href="index.html" class="block text-white hover:text-cangjie-yellow transition-colors duration-300">Home</a>
+<a href="apple.html" class="block text-white hover:text-cangjie-yellow transition-colors duration-300">One Apple</a>
+<a href="door.html" class="block text-white hover:text-cangjie-yellow transition-colors duration-300">Anywhere Door</a>
+<a href="2012.html" class="block text-white hover:text-cangjie-yellow transition-colors duration-300">2012</a>
+<a href="#" class="block text-cangjie-yellow font-semibold">Cangjie</a>
+</div>
+</div>
+</nav>
+
+<!-- 头部区域 -->
+<header class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-black/80 via-cangjie-black/50 to-black/80"></div>
+
+<div class="relative z-10 text-center text-white px-6">
+<div class="mb-8">
+<img src="assets/images/仓颉头像.jpg" alt="仓颉" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-cangjie-yellow/50 shadow-2xl ancient-glow">
+</div>
+<h1 class="text-6xl md:text-8xl font-bold mb-6 text-shadow text-ancient">Cangjie</h1>
+<p class="text-xl md:text-2xl text-gray-200 mb-8">Second Life Album</p>
+<div class="flex justify-center space-x-6 text-sm flex-wrap gap-3">
+<span class="bg-cangjie-yellow/20 px-4 py-2 rounded-full border border-cangjie-yellow/30 ancient-glow">
+<i class="fa fa-calendar mr-2"></i>2011
+</span>
+<span class="bg-cangjie-yellow/20 px-4 py-2 rounded-full border border-cangjie-yellow/30 ancient-glow">
+<i class="fa fa-heart mr-2"></i>A Hymn to Human Emotions
+</span>
+</div>
+</div>
+</header>
+
+<!-- 歌曲介绍 -->
+<section class="py-16 relative z-20">
+<div class="container mx-auto px-6">
+<div class="max-w-4xl mx-auto bg-gradient-to-br from-cangjie-black/80 to-cangjie-brown/20 rounded-2xl p-8 border border-cangjie-yellow/20 backdrop-blur-sm">
+<h2 class="text-3xl font-bold text-white mb-6 text-center text-ancient">Song Introduction</h2>
+<div class="text-gray-300 leading-relaxed space-y-4 text-lg">
+<p>
+<em>Cangjie</em> is a classic track from Mayday's 2011 album <em>Second Life</em>. Inspired by Cangjie, the legendary creator of Chinese characters in ancient mythology, the song delves into the relationship between words and emotions.
+</p>
+<p>
+The lyrics primarily explore the chasm between words and the world: language cannot fully capture the myriad phenomena of existence. When love and longing become overwhelmingly intense, people deeply feel the faltering vessel of words, realizing how expression falls short before true emotion.
+</p>
+<p class="text-cangjie-yellow font-semibold">
+When torrential longing overflows the abyss of language, we are left without the means to truly depict or record it. In the expanse between heaven and earth and across the depths of primal time, echoes of countless human loves and hatreds resonate—though never fully written down, they merge into the emotional imprints humanity leaves upon this planet. This song is an ode to human feeling, the ultimate expression of romanticism.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+    <!-- 歌词区域 -->
+    <section class="py-16 bg-gradient-to-br from-yellow-900/10 to-cangjie-brown/10 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center mb-12 text-ancient">Lyric Interpretation</h2>
+                
+                <div class="bg-black/60 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <div class="space-y-6 text-white">
+                        <!-- 第一段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">How sweet a grape can truly be</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">Image Analysis: Grapes</h4>
+                                    <p class="text-sm text-gray-300">Grape is one of the earliest known domesticated fruits by humankind, with cultivation dating back approximately 11,000 years ago.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">I’ve drained all symbols and speech trying to frame it clearly</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">Comparison of Totems and Languages</h4>
+                                    <p class="text-sm text-gray-300">"Exhausted" suggests that in the face of overwhelming emotion, both the raw "totems" and the refined "language" are equally feeble.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">How deep one longs for someone dear</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">Another instant words go blank leaving me lonely here</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">Deep longing</h4>
+                                    <p class="text-sm text-gray-300">All the words fail to describe it.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">I tie a knot for memory</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">to hold the words that fell apart when you departed from me</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">The imagery of knots</h4>
+                                    <p class="text-sm text-gray-300">“Knots” symbolizes humanity's oldest, most primal desire to record. Even across tens of thousands of years, communication remains an eternal human dilemma. The knot can only outline events—never carry nuanced emotions. Longing still remains beyond words.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">A frantic smoke rises in the air</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">I’m left in prehistoric wilds, the only one there</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">Wolf-smoke, wilderness</h4>
+                                    <p class="text-sm text-gray-300">“Wolf-smoke” (狼烟) was a military signal used in ancient China for warning and calling for help. This metaphor express that protagonist’s longing and pain are so intense that it sends up a distress signal from within. Yet this signal may be understood by no one, perhaps never even been seen.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 经典歌词 -->
+                        <div class="lyric-line group bg-gradient-to-r from-cangjie-yellow/20 to-cangjie-gold/20 p-6 rounded-xl border border-cangjie-yellow/30">
+                            <p class="text-2xl md:text-3xl font-bold text-cangjie-yellow text-center leading-relaxed text-ancient">I long to be Cangjie who shaped our script</p>
+                            <p class="text-2xl md:text-3xl font-bold text-cangjie-gold text-center leading-relaxed mt-2 text-ancient">and write a verse to call you home in it</p>
+                            <div class="tooltip w-400">
+                                <img src="assets/images/仓颉古画.jpg" alt="古代文字" class="w-full h-40 object-cover rounded-lg mb-3">
+                                <h4 class="font-bold text-cangjie-yellow mb-2 text-ancient">Theme Line</h4>
+                                <p class="text-sm text-gray-300">
+                                    Cangjie was a mythical figure in Chinese mythology, believed to be the creator of Chinese characters. The birth of writing led humanity's era to progress from a primitive state to civilization. 
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">I need you, I need you, I need you</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">I'd turn back time if I could</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">Back to the first world where you stood</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">Sense Judgment</h4>
+                                    <p class="text-sm text-gray-300">By comparing the lack of language with specific sensory experiences, even the simplest sweetness of grapes is difficult to be precisely described in words.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">Dream to leap through worlds unseen</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">Dream to be Cangjie who shaped the word</p>
+                            <p class="text-xl md:text-2xl leading-relaxed text-ancient mb-6">To write lines that would restart the universe unheard</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-bullseye text-purple-400 text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-purple-400 mb-2">Sensory Contrast</h4>
+                                    <p class="text-sm text-gray-300">The sweetness of an ordinary grape is set against the poverty of language—even the most basic taste defies precise capture in words.</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- 结尾段 -->
+                        <div class="lyric-line group bg-gradient-to-r from-cangjie-brown/20 to-cangjie-yellow/20 p-6 rounded-xl border border-cangjie-brown/30">
+                            <p class="text-2xl md:text-3xl font-bold text-amber-200 text-center leading-relaxed text-ancient">Grain from heaven, ghosts that weep</p>
+                            <p class="text-2xl md:text-3xl font-bold text-cangjie-yellow text-center leading-relaxed mt-2 text-ancient">Longing floods the ancient deep</p>
+                            <div class="tooltip w-400">
+                                <img src="assets/images/仓颉彩色画像.jpg" alt="仓颉画像" class="w-full h-40 object-cover rounded-lg mb-3">
+                                <h4 class="font-bold text-cangjie-yellow mb-2 text-ancient">Cultural allusions</h4>
+                                <p class="text-sm text-gray-300">
+                                    It is said that when writing was born, the skies rained down grain in celebration, while spirits wept. The protagonist's longing is compared to Cangjie's creation of writing—an earth-shaking, tear-inducing feat whose emotional intensity fills all of ancient time. It declares both the eternality of longing and the limits of language.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 深度解读 -->
+    <section class="py-16 bg-black/30 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center mb-12 text-ancient">Deeply Construe</h2>
+
+                <div class="mt-12 bg-gradient-to-br from-cangjie-brown/20 to-cangjie-yellow/20 rounded-2xl p-8 border border-cangjie-brown/30">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center text-ancient text-amber-200">
+                        <i class="fa fa-quote-left mr-3 text-amber-200"></i>Cutural Meaning
+                    </h3>
+                    <div class="text-gray-300 leading-relaxed space-y-4">
+                        <p class="text-ancient">
+                            <em>Cangjie</em> is an exploration of this question: when the most intense human emotions—loneliness, pain, longing, suspicion, indifference, regret, yearning—confront the limits of language (whether totems, knots, words, speech, or text), how might humans truly reach each other?
+                        </p>
+                        <p class="text-cangjie-yellow font-semibold text-center text-lg text-ancient">
+                            By gradually stacking together images spanning across time and space (constellations, mountains, crescent moons, the universe, years, time, civilization, primordial times, prehistoric times), the individual's emotions are elevated into metaphors related to the continuation of civilization. In the end, only in the desperate situation where "writing fails", can one attempt to use "reconstructed writing" to achieve the redemption of emotions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- 演唱会图片展示 -->
+<section class="py-16 relative z-20">
+<div class="container mx-auto px-6">
+<div class="max-w-4xl mx-auto">
+<h2 class="text-4xl font-bold text-white text-center mb-12 text-ancient">Live Concert</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative group">
+<img src="assets/images/仓颉舞台1.jpg" alt="仓颉演唱会现场1" class="w-full h-64 object-cover rounded-xl shadow-2xl group-hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-xl"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="text-xl font-bold text-ancient">Concert Stage</h3>
+<p class="text-sm text-gray-300">Text projection effect</p>
+</div>
+</div>
+<div class="relative group">
+<img src="assets/images/仓颉舞台2.jpg" alt="仓颉演唱会现场2" class="w-full h-64 object-cover rounded-xl shadow-2xl group-hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-xl"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="text-xl font-bold text-ancient">Theme Line</h3>
+<p class="text-sm text-gray-300">Grain from heaven, ghosts that weep. Longing floods the ancient deep</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-black py-12 relative z-20">
+<div class="container mx-auto px-6">
+<div class="text-center text-white">
+<div class="flex items-center justify-center space-x-3 mb-6">
+<div class="w-10 h-10 bg-gradient-to-br from-cangjie-yellow to-cangjie-gold rounded-full flex items-center justify-center ancient-glow">
+<i class="fa fa-pencil text-cangjie-black font-bold"></i>
+</div>
+<h3 class="text-2xl font-bold text-ancient">Cangjie</h3>
+</div>
+<p class="text-gray-400 mb-6 text-ancient">Dream to leap through worlds unseen. Dream to be Cangjie who shaped the word. To write lines that would restart the universe unheard</p>
+<div class="flex justify-center space-x-6 mb-6">
+<a href="index.html" class="text-gray-400 hover:text-cangjie-yellow transition-colors duration-300">
+<i class="fa fa-home text-xl"></i>
+</a>
+<a href="apple.html" class="text-gray-400 hover:text-cangjie-yellow transition-colors duration-300">
+<i class="fa fa-apple text-xl"></i>
+</a>
+<a href="door.html" class="text-gray-400 hover:text-cangjie-yellow transition-colors duration-300">
+<i class="fa fa-door-open text-xl"></i>
+</a>
+<a href="2012.html" class="text-gray-400 hover:text-cangjie-yellow transition-colors duration-300">
+<i class="fa fa-fire text-xl"></i>
+</a>
+<a href="#" class="text-cangjie-yellow">
+<i class="fa fa-pencil text-xl"></i>
+</a>
+</div>
+<p class="text-gray-500 text-sm">
+Last Updated: Dec 2025. Created by Yifan Zhao | Cangjie
+</p>
+</div>
+</div>
+</footer>
+
+<script src="scripts/cangjie.js"></script>
+</body>
+</html>
