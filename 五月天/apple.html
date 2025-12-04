@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/apple.css">
+    <title>One Apple</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+
+</head>
+<body class="font-chinese bg-gradient-to-br from-green-900 via-red-900 to-green-900 min-h-screen overflow-x-hidden">
+    <!-- 粒子系统容器 -->
+    <div id="particle-container" class="fixed inset-0 pointer-events-none z-1"></div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-apple-red to-apple-green rounded-full flex items-center justify-center">
+                        <i class="fa fa-apple text-white"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-white">One Apple</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-white hover:text-apple-red transition-colors">Home</a>
+                    <a href="#" class="text-apple-red font-semibold">One Apple</a>
+                    <a href="door.html" class="text-white hover:text-apple-red transition-colors">Anywhere Door</a>
+                    <a href="2012.html" class="text-white hover:text-apple-red transition-colors">2012</a>
+                    <a href="cangjie.html" class="text-white hover:text-apple-red transition-colors">Cangjie</a>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-black/90 backdrop-blur-md" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html" class="block text-white hover:text-apple-red transition-colors">Home</a>
+                <a href="#" class="block text-apple-red font-semibold">One Apple</a>
+                <a href="door.html" class="block text-white hover:text-apple-red transition-colors">Anywhere Door</a>
+                <a href="2012.html" class="block text-white hover:text-apple-red transition-colors">2012</a>
+                <a href="cangjie.html" class="block text-white hover:text-apple-red transition-colors">Cangjie</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部区域 -->
+    <header class="relative flex items-center justify-center overflow-hidden" style="padding-top: 100px;padding-bottom: 50px;">
+        <div class="absolute inset-0 bg-gradient-to-br from-black/60 via-red-900/40 to-green-900/40"></div>
+        <img src="assets/images/苹果背景.jpg" alt="苹果背景" class="absolute inset-0 w-full h-full object-cover parallax-bg">
+        
+        <div class="relative z-10 text-center text-white px-6">
+            <div class="mb-6 apple-float">
+                <img src="assets/images/苹果头像.jpg" alt="一颗苹果" class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-apple-red/50 shadow-2xl">
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 lyric-text text-shadow">One Apple</h1>
+            <p class="text-xl md:text-2xl text-gray-200">Life Live – From the Album “Life, Vast as the Sea”</p>
+            <div class="mt-6 flex justify-center space-x-6 text-sm">
+                <span class="bg-apple-red/20 px-4 py-2 rounded-full border border-apple-red/30">
+                    <i class="fa fa-calendar mr-2"></i>2001
+                </span>
+                <span class="bg-apple-green/20 px-4 py-2 rounded-full border border-apple-green/30">
+                    <i class="fa fa-heart mr-2"></i>Reflections on Life
+                </span>
+                <span class="bg-apple-yellow/20 px-4 py-2 rounded-full border border-apple-yellow/30">
+                    <i class="fa fa-star mr-2"></i>Optimism
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 歌曲介绍 -->
+    <section class="py-16 bg-black/20 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-red-900/20 to-green-900/20 rounded-2xl p-8 border border-white/10 backdrop-blur-sm">
+                <h2 class="text-3xl font-bold text-white mb-6 lyric-text text-center">Song Introduction</h2>
+                <div class="text-gray-300 leading-relaxed space-y-4 text-lg">
+                    <p>
+                        "One Apple" is a classic track from Mayday's "Blue Albums" era, featured on their 2001 album Life, Vast as the Sea. Beneath its upbeat rhythm and melody lies a nagging sense of sorrow and a profound meditation on life.
+                    </p>
+                    <p>
+                        This song is for every ordinary person who has ever felt lost, feared they were wasting their years, and questioned the meaning of existence.
+                    </p>
+                    <p class="text-apple-red font-semibold">
+                           It delivers a message: we may all end up leading ordinary lives. But if we have ever been moved by something, ever sung our own song at the top of our lungs, and can still taste the flavor of being alive in a simple apple—then such a life is already "just enough," and beautiful in its own right.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 歌词区域 -->
+    <section class="py-16 bg-gradient-to-br from-green-900/30 to-red-900/30 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center lyric-text mb-12">Lyric Interpretation</h2>
+                
+                <div class="bg-black/40 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <div class="space-y-6 text-white">
+                        <!-- 第一段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">After all this endless waiting, moving slow</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Dreams are dreams, they come and go</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">I’m still me, the same old soul</p>
+                            <div class="tooltip">
+                                <img src="assets/images/爱心苹果.jpg" alt="苹果心形" class="w-full h-32 object-cover rounded-lg mb-3">
+        
+                                <p class="text-sm text-gray-300">After the long wait, the dream remains out of reach, and the expected transformation within oneself has not occurred. The repetition is filled with a sense of powerlessness and a sober acknowledgment of reality.</p>
+                            </div>
+                        </div>
+
+                        <!-- 第二段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Time forgot to hold me in its hands</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Let the best of all the moments slip like sand</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Rushing past before I even understand</p>
+                            <div class="tooltip">
+                                <i class="fa fa-heart text-apple-red text-4xl mb-3"></i>
+                                <p class="text-sm text-gray-300">Blaming one's shortcomings on the abstract concept of time is a classic form of adolescent melancholy. The most wonderful moments always slip away unnoticed, leaving behind a sense of regret.</p>
+                            </div>
+                        </div>
+
+
+                        <!-- 第三段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">That rainbow I once reached for in the sky</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">All the flowers blooming brightly to my eye</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">And that pure, unguarded smile that felt so right</p>
+                            <div class="tooltip">
+                                <i class="fa fa-heart text-apple-red text-4xl mb-3"></i>
+                                <p class="text-sm text-gray-300">"Rainbow" and "flowers" serve as metaphors for those beautiful yet illusory dreams and innocence. "The wind blowing through" symbolizes the harsh intrusion of reality—after the instantaneous shattering of illusions, only the solitary self remains.</p>
+                            </div>
+                        </div>
+
+                        <!-- 第四段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">I don’t get the sorrow people come to know</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Why it wraps around my heart and won’t let go</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Is it someone’s fault, or just the way things flow</p>
+                            <p class="text-xl md:text-2xl leading-relaxed mb-6">Or is it me who just can’t learn to let it go</p>
+                            <div class="tooltip">
+                                <i class="fa fa-heart text-apple-red text-4xl mb-3"></i>
+                                <p class="text-sm text-gray-300">This is a peculiarly adolescent kind of naive questioning—a simultaneous resistance to and incomprehension of the troubles of the world. Sorrow feels like something imposed from outside, a burden forced upon the self.</p>
+                            </div>
+                        </div>
+
+
+                        <!-- 经典歌词 -->
+                        <div class="lyric-line group bg-gradient-to-r from-apple-red/20 to-apple-green/20 p-6 rounded-xl border border-apple-red/30">
+                            <p class="text-2xl md:text-3xl font-bold text-apple-red text-center leading-relaxed">This life is sweet, and so I plead:</p>
+                            <p class="text-2xl md:text-3xl font-bold text-apple-green text-center leading-relaxed mt-2">One more apple is all I need</p>
+                            <div class="tooltip w-400">
+                                <img src="assets/images/生命很美好.jpg" alt="life is good" class="w-full h-40 object-cover rounded-lg mb-3">
+                                <h4 class="font-bold text-apple-red mb-2">Theme Line</h4>
+                                <p class="text-sm text-gray-300">
+                                    A defining stroke that brings the abstract concept of "being alive" back to the most concrete, sensory action. To taste an apple attentively is to celebrate existence itself.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 结尾段 -->
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed">A full circle, a content sigh</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-balance-scale text-apple-yellow text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apple-yellow mb-2">Contentment in having just enough</h4>
+                                    <p class="text-sm text-gray-300"> It is a form of satisfaction, a ceasing to greedily chase after happiness that lies beyond reach.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lyric-line group">
+                            <p class="text-xl md:text-2xl leading-relaxed">Happiness full, beneath this sky</p>
+                            <div class="tooltip">
+                                <div class="text-center">
+                                    <i class="fa fa-heart text-apple-red text-4xl mb-3"></i>
+                                    <h4 class="font-bold text-apple-red mb-2">The Perception of Happiness</h4>
+                                    <p class="text-sm text-gray-300">It means that happiness lies in the small, everyday things.。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 深度解读 -->
+    <section class="py-16 bg-black/30 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-white text-center lyric-text mb-12">How many flavors does an apple have?</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-apple-red/20 to-apple-yellow/20 rounded-2xl p-8 border border-apple-red/30">
+                        <h3 class="text-2xl font-bold text-apple-red mb-6 flex items-center">
+                            <i class="fa fa-lightbulb-o mr-3"></i>Sour
+                        </h3>
+                        <div class="space-y-4 text-gray-300">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apple-red rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-apple-red">The bitterness of youth first tasting its own limits: </strong>"After such prolonged waiting dreams remain dreams and I remain me."</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apple-green rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-apple-green">The sigh of youth watching time pass and people change: </strong>"Some pass by my side then bore into my mind and heart; Some become photos piled in a corner dust frozen like snow."</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apple-yellow rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-apple-yellow">Youth’s final acceptance of defeat: </strong>"Anyway let it be I know I tried."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-apple-green/20 to-apple-blue/20 rounded-2xl p-8 border border-apple-green/30">
+                        <h3 class="text-2xl font-bold text-apple-green mb-6 flex items-center">
+                            <i class="fa fa-book mr-3"></i>Sweet
+                        </h3>
+                        <div class="space-y-4 text-gray-300">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apple-green rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-apple-green">Youth’s Pride: </strong>"Gotta have a song of my own belted out loud — only then gaze upon heaven and earth vast and unbowed."</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apple-blue rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-blue-400">Youth’s Cherishing of Ordinary Days: </strong>"To live not too much, not too little — happiness just enough to fill my cup."</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-3 h-3 bg-apple-purple rounded-full mt-2 flex-shrink-0"></div>
+                                <p><strong class="text-purple-400">Youth’s Awakening of Selfhood: </strong>"Gotta hear you say it first — only then will winter’s chill disperse."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-gradient-to-br from-apple-yellow/20 to-apple-red/20 rounded-2xl p-8 border border-apple-yellow/30">
+                    <h3 class="text-2xl font-bold text-apple-yellow mb-6 flex items-center">
+                        <i class="fa fa-quote-left mr-3"></i>Cultural Meaning
+                    </h3>
+                    <div class="text-gray-300 leading-relaxed space-y-4">
+                        <p>
+                            With no intricate arrangements and no ornate lyrics, "One Apple" is a song rich in meditation and reflections on life. Through simple imagery and poetic lines, it explores themes of perseverance, waiting, hope, and reconciliation with oneself.
+                        </p>
+                        <p>
+                            As Mr. Bai Xianyong once observed,
+"In all the works we have read, those that endure and continue to move readers are usually those that touch upon the most fundamental human sentiments. Take the Book of Songs — it dates back thousands of years, yet every folk song in it speaks to shared human feelings. Though values may change across eras, basic human nature and empathy remain unchanged."
+
+Truly living works of art must descend from the altar and dwell among the people. That is why "One Apple" needs neither complex arrangements nor ornate language. Its sincerity and purity, its closeness to the ordinary human journey, allow it to continually renew its vitality across generations of listeners. To write something so rich and complete in such a simple way — that is the true mark of a creator's brilliance.
+
+                        </p>
+                        <p class="text-apple-red font-semibold text-center text-lg">
+                           The image of "One Apple" is ordinary, within reach—yet it can quench thirst, satisfy hunger, and even serve as a metaphor for hope in moments of despair. The song holds both a lament for life's brevity and a pursuit of spiritual permanence. Ashin's lyrics often carry this kind of romantic pessimism: Acknowledging life’s limits while still choosing to live for those worthy moments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-black py-12 relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center text-white">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-r from-apple-red to-apple-green rounded-full flex items-center justify-center">
+                        <i class="fa fa-apple text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">One Apple</h3>
+                </div>
+                <p class="text-gray-400 mb-6">This life is sweet, and so I plead:One more apple is all I need.</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="index.html" class="text-gray-400 hover:text-apple-red transition-colors">
+                        <i class="fa fa-home text-xl"></i>
+                    </a>
+                    <a href="#" class="text-apple-red">
+                        <i class="fa fa-music text-xl"></i>
+                    </a>
+                    <a href="door.html" class="text-gray-400 hover:text-apple-red transition-colors">
+                        <i class="fa fa-door-open text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    Last Updated: Dec 2025. Created by Yifan Zhao | One Apple
+                </p>
+            </div>
+        </div>
+    </footer>
+<script src="scripts/apple.js"></script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div id="apple-progress" style="position: fixed; bottom: 24px; right: 24px; z-index: 1000;"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+
+</body>
+</html>

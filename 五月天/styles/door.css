@@ -1,0 +1,108 @@
+
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+            .lyric-line {
+                transition: all 0.3s ease;
+                cursor: pointer;
+                position: relative;
+            }
+            .lyric-line:hover {
+                transform: translateX(10px);
+                color: #BD10E0;
+            }
+            .tooltip {
+                position: absolute;
+                top: -100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0,0,0,0.9);
+                color: white;
+                padding: 15px;
+                border-radius: 10px;
+                width: 500px;
+                z-index: 100;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                pointer-events: none;
+            }
+            .tooltip::before {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                border: 5px solid transparent;
+                border-top-color: rgba(0,0,0,0.9);
+            }
+            .lyric-line:hover .tooltip {
+                opacity: 1;
+                visibility: visible;
+                top: -110px;
+            }
+            .parallax-bg {
+                background-attachment: fixed;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            .door-glow {
+                animation: doorGlow 2s ease-in-out infinite alternate;
+            }
+            .particle {
+                pointer-events: none;
+                position: absolute;
+                border-radius: 50%;
+            }
+            .time-particle {
+                background: radial-gradient(circle, rgba(189, 16, 224, 0.8) 0%, rgba(74, 144, 226, 0.6) 70%, transparent 100%);
+            }
+            .sparkle-particle {
+                background: radial-gradient(circle, rgba(245, 166, 35, 1) 0%, rgba(245, 166, 35, 0.6) 70%, transparent 100%);
+                box-shadow: 0 0 10px rgba(245, 166, 35, 0.8);
+            }
+            .star-particle {
+                background: #fff;
+                animation: twinkle 2s ease-in-out infinite;
+            }
+        }
+        @keyframes doorGlow {
+            from { box-shadow: 0 0 30px rgba(189, 16, 224, 0.3); }
+            to { box-shadow: 0 0 50px rgba(189, 16, 224, 0.6), 0 0 70px rgba(74, 144, 226, 0.4); }
+        }
+        @keyframes timeTravel {
+            0%, 100% { transform: translateX(0px) scale(1); opacity: 1; }
+            25% { transform: translateX(50px) scale(1.1); opacity: 0.8; }
+            50% { transform: translateX(0px) scale(0.9); opacity: 1; }
+            75% { transform: translateX(-50px) scale(1.1); opacity: 0.8; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes portalRotate {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.1); }
+        }
+        @keyframes timeWarp {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px); 
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+            }
+            90% { 
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-200px) translateX(100px); 
+                opacity: 0.8;
+            }
+        }

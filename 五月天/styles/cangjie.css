@@ -1,0 +1,109 @@
+
+@layer utilities {
+.text-shadow {
+text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+.text-ancient {
+font-family: 'KaiTi', 'STKaiti', serif;
+letter-spacing: 2px;
+}
+.lyric-line {
+transition: all 0.3s ease;
+cursor: pointer;
+position: relative;
+}
+.lyric-line:hover {
+transform: translateX(10px);
+color: #D4AF37;
+}
+.tooltip {
+position: absolute;
+top: -100px;
+left: 50%;
+transform: translateX(-50%);
+background: rgba(0,0,0,0.9);
+color: white;
+padding: 15px;
+border-radius: 10px;
+width: 300px;
+z-index: 100;
+opacity: 0;
+visibility: hidden;
+transition: all 0.3s ease;
+pointer-events: none;
+}
+.tooltip::before {
+content: '';
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+border: 5px solid transparent;
+border-top-color: rgba(0,0,0,0.9);
+}
+.lyric-line:hover .tooltip {
+opacity: 1;
+visibility: visible;
+top: -110px;
+}
+.parallax-bg {
+background-attachment: fixed;
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+}
+.ancient-glow {
+animation: ancientGlow 3s ease-in-out infinite alternate;
+}
+.particle {
+pointer-events: none;
+position: absolute;
+font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+/* 粒子颜色 */
+.character-particle {
+color: #87CEEB; 
+animation: characterFloat 8s ease-in-out infinite;
+text-shadow: 0 0 10px rgba(135, 206, 235, 0.8);
+}
+.meaning-particle {
+color: #DDA0DD; 
+animation: meaningFloat 10s ease-in-out infinite;
+text-shadow: 0 0 15px rgba(221, 160, 221, 0.8);
+}
+.love-particle {
+color: #87CEEB; 
+animation: loveFloat 9s ease-in-out infinite;
+text-shadow: 0 0 20px rgba(135, 206, 235, 0.8);
+}
+.ink-particle {
+background: radial-gradient(circle, rgba(135, 206, 235, 0.6) 0%, rgba(221, 160, 221, 0.3) 70%, transparent 100%);
+border-radius: 50%;
+animation: inkFloat 10s ease-in-out infinite;
+}
+}
+@keyframes ancientGlow {
+from { box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+to { box-shadow: 0 0 40px rgba(212, 175, 55, 0.8), 0 0 60px rgba(226, 208, 147, 0.3); }
+}
+@keyframes characterFloat {
+0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+50% { transform: translateY(-200px) rotate(180deg); opacity: 1; }
+}
+@keyframes meaningFloat {
+0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.6; }
+50% { transform: translateY(-250px) translateX(30px) rotate(180deg); opacity: 1; }
+}
+@keyframes loveFloat {
+0%, 100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+50% { transform: translateY(-180px) scale(1.2); opacity: 1; }
+}
+@keyframes inkFloat {
+0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+50% { transform: translateY(-220px) rotate(360deg); opacity: 0.9; }
+}
+@keyframes float {
+0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+50% { transform: translateY(-30px) rotate(180deg); opacity: 0.6; }
+}
